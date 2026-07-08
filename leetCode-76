@@ -1,0 +1,31 @@
+class Solution {
+    public String minWindow(String s, String t) {
+        int[] fixedCount=new int[128];
+        int[] freq=new int[128];
+        int left=0;
+        String result="";
+        int dist=0;
+        for(int i=0;i<t.length();i++){
+            fixedCount[t.charAt(i)]++;
+        }
+        for(int right=0;right<s.length();right++){
+            char ch=s.charAt(right);
+            if(fixedCount[ch]>0&&freq[ch]<fixedCount[ch]){
+                dist++;
+            }
+            freq[ch]++;
+            while(dist==t.length()){
+                if(result.equals("")||right-left+1<result.length()){
+                    result=s.substring(left,right+1);
+                }
+                char leftCh=s.charAt(left);
+                freq[leftCh]--;
+                if(fixedCount[leftCh]>0&&freq[leftCh]<fixedCount[leftCh]){
+                    dist--;
+                }
+                left++;
+            }
+        }
+        return result;
+    }
+}
